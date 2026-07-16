@@ -1,0 +1,81 @@
+.voice-agent-wrapper {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.voice-agent-status {
+  background: var(--color-surface);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: var(--color-primary);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.voice-agent-status.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.voice-agent-btn {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.voice-agent-btn:hover {
+  background-color: var(--color-surface-light);
+  transform: scale(1.05);
+}
+
+.voice-agent-btn.listening {
+  background-color: var(--color-primary);
+  border-color: transparent;
+  transform: scale(1.1);
+}
+
+/* Pulsing effect when listening */
+.pulse-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  opacity: 0.6;
+  z-index: 1;
+  animation: pulse 1.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pulse-ring.delay {
+  animation-delay: 0.5s;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@media (max-width: 400px) {
+  .voice-agent-wrapper {
+    left: 1rem;
+    bottom: 1rem;
+  }
+}
